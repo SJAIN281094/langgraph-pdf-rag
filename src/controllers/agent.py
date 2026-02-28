@@ -10,3 +10,12 @@ async def ask(request: Request):
     agent_service = AgentService()
     response = agent_service.ask(query)
     return {"response": response }
+
+
+@router.post("/query")
+async def query(request: Request):
+    body = await request.json()
+    query = body.get("query")
+    agent_service = AgentService()
+    response = agent_service.ask_with_workflow(query)
+    return {"response": response }  
